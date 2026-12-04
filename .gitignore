@@ -11,3 +11,10 @@ build/
 .idea/
 .vscode/
 *.iml
+
+
+# Java
+target/
+*.class
+*.jar
+.idea/
