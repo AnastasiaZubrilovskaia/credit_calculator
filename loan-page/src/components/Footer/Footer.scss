@@ -1,0 +1,48 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.footer {
+  background: $color-footer;
+
+  &__inner {
+    @include container;
+    padding-top: 88px;
+    padding-bottom: 88px;
+  }
+
+  &__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  &__contacts {
+    display: flex;
+    flex-direction: column;
+    font-style: normal;
+  }
+
+  &__phone {
+    font-size: 30px;
+  }
+  
+  &__email {
+    color: #2d3748;
+  }
+
+
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 36px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid $color-white;
+  }
+
+  &__cookies {
+    padding-top: 32px;
+    color: #2d3748;
+  }
+}

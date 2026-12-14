@@ -1,0 +1,60 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.card-benefits {
+  @include container;
+  padding-top: 40px;
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 32px;
+
+    @include md {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    grid-column: span 2;
+    min-height: 196px;
+    padding: 32px;
+    border-radius: 16px;
+    background: $color-tile-light;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+
+    &--blue {
+      background: $color-tile-blue;
+    }
+
+    &--wide {
+      grid-column: span 3;
+    }
+
+    @include md {
+      grid-column: auto;
+
+      &--wide {
+        grid-column: auto;
+      }
+    }
+  }
+
+  &__icon {
+    margin-bottom: 24px;
+  }
+
+  &__title {
+    margin-bottom: 16px;
+    font-size: 30px;
+    font-weight: 700;
+  }
+
+  &__text {
+    font-size: 16px;
+    font-weight: 500;
+  }
+}
