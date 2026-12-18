@@ -1,0 +1,9 @@
+.shared-button {
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.shared-button:disabled {
+  cursor: not-allowed;
+}

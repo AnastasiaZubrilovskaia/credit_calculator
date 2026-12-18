@@ -4,8 +4,26 @@
 
 ## Структура проекта
 
-- **`calculator/`** — Микросервис расчёта кредитных предложений (MVP Level 1, Python/FastAPI).
+- **`python-backend/`** — Микросервис расчёта кредитных предложений (MVP Level 1, Python/FastAPI).
 - **`deal/`** — Микросервис оформления кредитных заявок (MVP Level 2, Java/Spring Boot).
+- **`frontend/`** — Клиентское приложение кредитной карты (React, TypeScript, Vite).
+
+## Frontend
+
+### Запуск и проверка
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Страница кредитной карты: `http://localhost:5173/loan`.
+
+```powershell
+npm run lint
+npm run build
+```
 
 ---
 
