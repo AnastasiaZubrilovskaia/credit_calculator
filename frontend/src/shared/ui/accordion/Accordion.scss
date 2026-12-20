@@ -1,0 +1,59 @@
+@use '../../../app/styles/variables' as *;
+
+.shared-accordion {
+  & + & {
+    border-top: 1px solid #e3e1f0;
+  }
+
+  &__heading {
+    font: inherit;
+  }
+
+  &__trigger {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 30px 56px 30px 32px;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.47;
+    letter-spacing: 0;
+    color: #1c1c1e;
+    text-align: left;
+    cursor: pointer;
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      right: 24px;
+      width: 8px;
+      height: 8px;
+      border-right: 2px solid $color-text;
+      border-bottom: 2px solid $color-text;
+      transform: translateY(-70%) rotate(45deg);
+    }
+
+    &[aria-expanded='true'] {
+      &::after {
+        transform: translateY(-30%) rotate(-135deg);
+      }
+    }
+  }
+
+  &__panel {
+    padding: 16px 32px 32px;
+    font-size: 16px;
+    line-height: 1.47;
+    letter-spacing: 0;
+    color: $color-tab-text;
+  }
+}
+
+.shared-accordion-list {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}

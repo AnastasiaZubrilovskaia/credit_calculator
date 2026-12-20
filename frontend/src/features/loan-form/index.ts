@@ -1,1 +1,1 @@
-export { LoanForm } from './ui/LoanForm';
+export { LoanForm } from './LoanForm';

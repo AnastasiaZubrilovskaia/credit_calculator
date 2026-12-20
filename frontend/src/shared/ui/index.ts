@@ -1,5 +1,8 @@
-import './Button.scss';
-
-export { Button } from './Button';
-export type { ButtonProps } from './Button';
-export { PageLoader } from './PageLoader';
+export * from './accordion';
+export * from './button';
+export * from './input';
+export * from './label';
+export * from './page-loader';
+export * from './separator';
+export * from './tabs';
+export * from './tooltip';

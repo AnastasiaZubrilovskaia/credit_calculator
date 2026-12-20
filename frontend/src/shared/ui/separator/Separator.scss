@@ -1,0 +1,7 @@
+@use '../../../app/styles/variables' as *;
+
+.shared-separator {
+  display: block;
+  height: 1px;
+  background: $color-line;
+}
