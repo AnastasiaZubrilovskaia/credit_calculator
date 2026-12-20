@@ -1,0 +1,17 @@
+@use '../../../../app/styles/mixins' as *;
+
+.faq {
+  @include container;
+  padding-top: 32px;
+
+  &__group + &__group {
+    margin-top: 56px;
+  }
+
+  &__title {
+    margin-bottom: 24px;
+    font-size: 24px;
+    line-height: 1.2;
+    font-weight: 700;
+  }
+}

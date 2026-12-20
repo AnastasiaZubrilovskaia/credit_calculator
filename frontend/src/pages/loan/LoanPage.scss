@@ -1,0 +1,9 @@
+@use '../../app/styles/mixins' as *;
+
+.card-tabs {
+  margin-top: 48px;
+
+  @include md {
+    margin-top: 24px;
+  }
+}

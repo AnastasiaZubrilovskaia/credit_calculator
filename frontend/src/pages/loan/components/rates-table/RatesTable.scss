@@ -1,0 +1,49 @@
+@use '../../../../app/styles/variables' as *;
+@use '../../../../app/styles/mixins' as *;
+
+.rates {
+  @include container;
+  padding-top: 32px;
+
+  &__list {
+    max-width: 1020px;
+    margin: 0;
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: 330px 1fr;
+    gap: 24px;
+    padding: 20px 0;
+    border-bottom: 1px solid $color-table-line;
+
+    &:last-child {
+      border-bottom: 0;
+    }
+
+    @include md {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+  }
+
+  &__name {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.02em;
+  }
+
+  &__value {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: #434343;
+  }
+
+  &__line {
+    display: block;
+  }
+}

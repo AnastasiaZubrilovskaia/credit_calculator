@@ -1,0 +1,110 @@
+@use '../../../../app/styles/variables' as *;
+@use '../../../../app/styles/mixins' as *;
+
+.loan-hero {
+  &__inner {
+    @include container;
+  }
+
+  &__banner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 48px;
+    padding: 48px 32px;
+    border-radius: 30px;
+    height: 390px;
+    margin-top: 20px;
+    background: linear-gradient(180deg, #d8e0ec 0%, #fcefe0 100%);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+
+    @include tablet {
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: 24px;
+      height: auto;
+      min-height: 390px;
+      padding: 32px;
+    }
+
+    @include md {
+      grid-template-columns: 1fr;
+      height: auto;
+      padding: 24px;
+    }
+  }
+
+  &__title {
+    margin-bottom: 32px;
+    font-size: 48px;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    font-weight: 700;
+    color: $color-white;
+
+    @include md {
+      font-size: 28px;
+    }
+  }
+
+  &__text {
+    max-width: 540px;
+    margin-bottom: 32px;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: 0.02em;
+  }
+
+  &__stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 80px;
+    margin-bottom: 32px;
+  }
+
+  &__stat {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    cursor: default;
+  }
+
+  &__stat-title {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  &__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 145px;
+    height: 50px;
+    padding: 0 16px;
+    border-radius: 8px;
+    background: $color-primary;
+    font-weight: 500;
+    color: $color-white;
+    transition: background-color 0.2s;
+
+    &:hover {
+      background: $color-primary-hover;
+    }
+  }
+
+  &__card {
+    width: 380px;
+    border-radius: 18px;
+
+    @include tablet {
+      width: 100%;
+      max-width: 300px;
+    }
+
+    @include md {
+      width: 100%;
+      max-width: 380px;
+    }
+  }
+}

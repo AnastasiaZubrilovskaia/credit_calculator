@@ -1,0 +1,25 @@
+@use 'variables' as *;
+
+@mixin md {
+  @media (max-width: $breakpoint-md) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (max-width: 1024px) {
+    @content;
+  }
+}
+
+@mixin container {
+  width: 100%;
+  max-width: calc($container + $gutter * 2);
+  margin: 0 auto;
+  padding: 0 $gutter;
+
+  @include md {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+}

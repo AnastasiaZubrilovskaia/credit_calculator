@@ -1,0 +1,32 @@
+@use '../../../app/styles/variables' as *;
+@use '../../../app/styles/mixins' as *;
+
+.shared-tabs {
+  @include container;
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    border-bottom: 1px solid $color-line;
+  }
+
+  &__tab {
+    margin-bottom: -1px;
+    padding: 0 16px 12px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: none;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: inherit;
+    color: $color-tab-text;
+    cursor: pointer;
+
+    &--active {
+      border-bottom-color: $color-tab-text;
+    }
+  }
+}
