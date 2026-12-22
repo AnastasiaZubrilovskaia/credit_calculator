@@ -5,6 +5,7 @@
   @include container;
   padding-top: 40px;
   padding-bottom: 96px;
+  scroll-margin-top: 24px;
 
   &__form {
     padding: 32px;
@@ -56,6 +57,29 @@
   &__amount-value {
     display: block;
     margin-bottom: 12px;
+  }
+
+  &__amount-input-wrap {
+    position: relative;
+    margin-bottom: 20px;
+  }
+
+  &__amount-input {
+    padding-right: 36px;
+    font-size: 18px;
+    font-weight: 500;
+  }
+
+  &__amount-currency {
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  &__amount-input-wrap .apply__icon {
+    right: 42px;
   }
 
   &__range {
@@ -188,21 +212,42 @@
       font-weight: 400;
     }
 
+    &:focus {
+      border-color: $color-slider;
+      outline: 0;
+      box-shadow: 0 0 0 1px $color-slider;
+    }
+
     &--select {
       appearance: none;
     }
+
     &--error {
       padding-right: 48px;
       padding-left: 15px;
       border-width: 2px;
       border-color: $color-error;
-    }
 
+      &:focus {
+        border-color: $color-error;
+        box-shadow: 0 0 0 1px $color-error;
+      }
+    }
 
     &--valid {
       padding-right: 44px;
-    }
+      border-color: $color-success;
 
+      &:focus {
+        border-color: $color-success;
+        box-shadow: 0 0 0 1px $color-success;
+      }
+    }
+  }
+
+  &__amount-input.apply__input--error,
+  &__amount-input.apply__input--valid {
+    padding-right: 72px;
   }
 
   &__select-wrap {
@@ -215,6 +260,10 @@
       right: 16px;
       pointer-events: none;
       transform: translateY(-50%);
+    }
+
+    .apply__icon {
+      right: 36px;
     }
   }
 
@@ -270,5 +319,11 @@
     font-size: 12px;
     line-height: 1.2;
     color: $color-error;
+  }
+
+  &__success {
+    margin-bottom: 16px;
+    color: $color-success;
+    text-align: right;
   }
 }

@@ -33,7 +33,12 @@ export function LoanPage() {
         ariaLabel="Card information"
         panelId="loan-tab-panel"
       />
-      <div id="loan-tab-panel" role="tabpanel" aria-labelledby={`tab-${activeTab}`}>
+      <div
+        id="loan-tab-panel"
+        role="tabpanel"
+        aria-labelledby={`tab-${activeTab}`}
+        tabIndex={0}
+      >
         {activeTab === 'about' && <CardBenefits />}
         {activeTab === 'rates' && <RatesTable />}
         {activeTab === 'cashback' && <CashbackList />}

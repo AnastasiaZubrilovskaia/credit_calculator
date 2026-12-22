@@ -1,5 +1,9 @@
 @use 'variables' as *;
 
+html {
+  scroll-behavior: smooth;
+}
+
 *,
 *::before,
 *::after {
@@ -64,5 +68,11 @@ select {
 
   &__content {
     flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
