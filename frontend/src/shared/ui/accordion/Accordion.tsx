@@ -17,6 +17,7 @@ export function Accordion({ id, title, open, onToggle, children }: AccordionProp
       <h3 className="shared-accordion__heading">
         <button
           className="shared-accordion__trigger"
+          id={`${id}-trigger`}
           type="button"
           aria-expanded={open}
           aria-controls={panelId}
@@ -25,7 +26,13 @@ export function Accordion({ id, title, open, onToggle, children }: AccordionProp
           {title}
         </button>
       </h3>
-      <div className="shared-accordion__panel" id={panelId} hidden={!open}>
+      <div
+        className="shared-accordion__panel"
+        id={panelId}
+        role="region"
+        aria-labelledby={`${id}-trigger`}
+        hidden={!open}
+      >
         {children}
       </div>
     </li>

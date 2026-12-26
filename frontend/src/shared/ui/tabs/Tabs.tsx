@@ -1,3 +1,4 @@
+import type { KeyboardEvent } from 'react';
 import './Tabs.scss';
 
 export interface TabItem<T extends string> {
@@ -24,6 +25,35 @@ export function Tabs<T extends string>({
 }: TabsProps<T>) {
   const classes = ['shared-tabs', className].filter(Boolean).join(' ');
 
+  const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
+    const activeIndex = tabs.findIndex((tab) => tab.id === activeTab);
+    let nextIndex: number;
+
+    switch (event.key) {
+      case 'ArrowRight':
+        nextIndex = (activeIndex + 1) % tabs.length;
+        break;
+      case 'ArrowLeft':
+        nextIndex = (activeIndex - 1 + tabs.length) % tabs.length;
+        break;
+      case 'Home':
+        nextIndex = 0;
+        break;
+      case 'End':
+        nextIndex = tabs.length - 1;
+        break;
+      default:
+        return;
+    }
+
+    event.preventDefault();
+    const nextTab = tabs[nextIndex];
+    onChange(nextTab.id);
+    const buttons =
+      event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role="tab"]');
+    buttons?.item(nextIndex)?.focus();
+  };
+
   return (
     <div className={classes}>
       <div className="shared-tabs__list" role="tablist" aria-label={ariaLabel}>
@@ -36,7 +66,9 @@ export function Tabs<T extends string>({
             role="tab"
             aria-selected={activeTab === tab.id}
             aria-controls={panelId}
+            tabIndex={activeTab === tab.id ? 0 : -1}
             onClick={() => onChange(tab.id)}
+            onKeyDown={handleKeyDown}
           >
             {tab.label}
           </button>

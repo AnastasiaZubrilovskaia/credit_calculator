@@ -1,82 +1,95 @@
 export type FieldName =
-  | 'lastName'
+  | 'amount'
   | 'firstName'
-  | 'patronymic'
+  | 'lastName'
+  | 'middleName'
   | 'term'
   | 'email'
-  | 'birthDate'
+  | 'birthdate'
   | 'passportSeries'
   | 'passportNumber';
 
 export type FormValues = Record<FieldName, string>;
-export type FormErrors = Partial<Record<FieldName, string>>;
+
+export const MIN_AMOUNT = 150000;
+export const MAX_AMOUNT = 600000;
+export const TERM_OPTIONS = ['6', '12', '18', '24'];
 
 export const initialValues: FormValues = {
-  lastName: '',
+  amount: String(MIN_AMOUNT),
   firstName: '',
-  patronymic: '',
-  term: '6 month',
+  lastName: '',
+  middleName: '',
+  term: '6',
   email: '',
-  birthDate: '',
+  birthdate: '',
   passportSeries: '',
   passportNumber: '',
 };
 
-const MIN_AGE = 20;
-const MAX_AGE = 70;
-const NAME_PATTERN = /^\p{L}[\p{L}\s'-]*$/u;
+const NAME_PATTERN = /^\p{Script=Latin}[\p{Script=Latin}\p{M}]*(?:[ '-]\p{Script=Latin}[\p{Script=Latin}\p{M}]*)*$/u;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 function validateName(value: string, label: string, required: boolean): string | undefined {
   const name = value.trim();
   if (!name) return required ? `Enter your ${label}` : undefined;
-  if (!NAME_PATTERN.test(name)) return 'Use letters, spaces or hyphens only';
+  if (!NAME_PATTERN.test(name)) return 'Use Latin letters, spaces, apostrophes or hyphens only';
   return undefined;
 }
 
-function validateEmail(value: string): string | undefined {
-  const email = value.trim();
-  if (!EMAIL_PATTERN.test(email)) return 'Incorrect email address';
-  return undefined;
-}
+function validateBirthdate(value: string): string | undefined {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return 'Enter a valid date of birth';
 
-function getAge(birth: Date, today: Date): number {
-  let age = today.getFullYear() - birth.getFullYear();
-  const monthDiff = today.getMonth() - birth.getMonth();
-  if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birth.getDate())) age -= 1;
-  return age;
-}
-
-
-function validateBirthDate(value: string): string | undefined {
-  const message = 'Incorrect date of birth';
-  if (!value) return message;
-  const birth = new Date(`${value}T00:00:00`);
-  if (Number.isNaN(birth.getTime())) return message;
-  const today = new Date();
-  if (birth > today) return message;
-  const age = getAge(birth, today);
-  if (age < MIN_AGE) return `You must be at least ${MIN_AGE} years old`;
-  if (age > MAX_AGE) return `You must be no older than ${MAX_AGE} years`;
-  return undefined;
-}
-
-
-function validateDigits(value: string, length: number, label: string): string | undefined {
-  if (!/^\d+$/.test(value) || value.length !== length) {
-    return `The ${label} must be ${length} digits`;
+  const [year, month, day] = value.split('-').map(Number);
+  const birthdate = new Date(year, month - 1, day);
+  if (
+    birthdate.getFullYear() !== year ||
+    birthdate.getMonth() !== month - 1 ||
+    birthdate.getDate() !== day
+  ) {
+    return 'Enter a valid date of birth';
   }
-  return undefined;
+
+  const today = new Date();
+  if (birthdate > today) return 'Date of birth cannot be in the future';
+
+  let age = today.getFullYear() - year;
+  if (
+    today.getMonth() < month - 1 ||
+    (today.getMonth() === month - 1 && today.getDate() < day)
+  ) {
+    age -= 1;
+  }
+
+  return age < 18 ? 'You must be at least 18 years old' : undefined;
 }
 
-export function validateForm(values: FormValues): FormErrors {
-  return {
-    lastName: validateName(values.lastName, 'last name', true),
-    firstName: validateName(values.firstName, 'first name', true),
-    patronymic: validateName(values.patronymic, 'patronymic', false),
-    email: validateEmail(values.email),
-    birthDate: validateBirthDate(values.birthDate),
-    passportSeries: validateDigits(values.passportSeries, 4, 'series'),
-    passportNumber: validateDigits(values.passportNumber, 6, 'number'),
-  };
+export function validateField(name: FieldName, value: string): string | undefined {
+  switch (name) {
+    case 'amount': {
+      const amount = Number(value);
+      if (!value || !Number.isInteger(amount)) return 'Enter an amount';
+      if (amount < MIN_AMOUNT || amount > MAX_AMOUNT) {
+        return `Amount must be between ${MIN_AMOUNT.toLocaleString('en-US')} and ${MAX_AMOUNT.toLocaleString('en-US')}`;
+      }
+      return undefined;
+    }
+    case 'firstName':
+      return validateName(value, 'first name', true);
+    case 'lastName':
+      return validateName(value, 'last name', true);
+    case 'middleName':
+      return validateName(value, 'middle name', false);
+    case 'term':
+      return TERM_OPTIONS.includes(value) ? undefined : 'Select a loan term';
+    case 'email':
+      if (!value.trim()) return 'Enter your email';
+      return EMAIL_PATTERN.test(value.trim()) ? undefined : 'Enter a valid email address';
+    case 'birthdate':
+      return validateBirthdate(value);
+    case 'passportSeries':
+      return /^\d{4}$/.test(value) ? undefined : 'Passport series must be exactly 4 digits';
+    case 'passportNumber':
+      return /^\d{6}$/.test(value) ? undefined : 'Passport number must be exactly 6 digits';
+  }
 }
